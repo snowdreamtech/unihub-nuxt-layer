@@ -1,0 +1,19 @@
+[metadata]
+id = "com.example.layer-playground"
+type = "app"
+name = "UniHub Layer Playground"
+version = "1.0.0"
+description = "Interactive testbench for @snowdreamtech/unihub-nuxt-layer"
+author = "SnowdreamTech"
+license = "MIT"
+homepage = "https://github.com/snowdreamtech/unihub-nuxt-layer"
+route = "/playground"
+
+[engines]
+unihub = ">=1.0.0"
+
+[database]
+mode = "isolated"
+
+[network]
+internet = true

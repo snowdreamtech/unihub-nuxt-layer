@@ -1,0 +1,35 @@
+/* Semantic Design Tokens for UniHub Ecosystem */
+:root {
+  --unihub-bg-canvas: #f8fafc;
+  --unihub-bg-surface: #ffffff;
+  --unihub-text-main: #0f172a;
+  --unihub-text-muted: #64748b;
+  --unihub-border: #e2e8f0;
+}
+
+.dark {
+  --unihub-bg-canvas: #0f172a;
+  --unihub-bg-surface: #1e293b;
+  --unihub-text-main: #f8fafc;
+  --unihub-text-muted: #94a3b8;
+  --unihub-border: #334155;
+}
+
+/* Desktop-grade Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}

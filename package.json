@@ -1,0 +1,29 @@
+{
+  "name": "@snowdreamtech/unihub-nuxt-layer",
+  "version": "1.0.0",
+  "description": "The foundational Nuxt 3 layer for UniHub ecosystem applications.",
+  "type": "module",
+  "main": "./nuxt.config.ts",
+  "files": [
+    "assets",
+    "components",
+    "composables",
+    "nuxt.config.ts",
+    "app.config.ts"
+  ],
+  "scripts": {
+    "dev": "nuxi dev playground",
+    "build": "nuxi build playground",
+    "generate": "nuxi generate playground",
+    "prepare": "nuxi prepare playground"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@nuxt/ui": "^2.21.0",
+    "nuxt": "^3.15.0",
+    "typescript": "^5.7.0"
+  }
+}

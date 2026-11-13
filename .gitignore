@@ -656,6 +656,9 @@ build/
 ### Vue / Nuxt ###
 .nuxt/
 .output/
+**/.nuxt/
+**/.output/
+playground/dist
 
 ### VitePress ###
 docs/.vitepress/dist

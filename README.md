@@ -1,34 +1,29 @@
-# Snowdream Tech AI IDE Template
+# UniHub Nuxt Layer
 
-[![CI Pipeline](https://img.shields.io/github/actions/workflow/status/snowdreamtech/template/ci.yml?branch=main&label=CI%20Pipeline)](https://github.com/snowdreamtech/template/actions/workflows/ci.yml)
-[![CD Pipeline](https://img.shields.io/github/actions/workflow/status/snowdreamtech/template/cd.yml?branch=main&label=CD%20Pipeline)](https://github.com/snowdreamtech/template/actions/workflows/cd.yml)
-[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/snowdreamtech/template/pages.yml?branch=main&label=Docs&logo=github)](https://github.com/snowdreamtech/template/actions/workflows/pages.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/snowdreamtech/template/codeql.yml?branch=main&label=CodeQL&logo=github)](https://github.com/snowdreamtech/template/actions/workflows/codeql.yml)
-[![Multi-OS Verified](https://img.shields.io/badge/Verified-Linux%20%7C%20macOS%20%7C%20Windows-blue)](https://github.com/snowdreamtech/template/actions/workflows/ci.yml)
-[![Security Audit](https://img.shields.io/badge/Security-Zizmor%20%7C%20Trivy%20%7C%20Gitleaks-brightgreen)](https://github.com/snowdreamtech/template/actions/workflows/ci.yml)
+[![CI Pipeline](https://img.shields.io/github/actions/workflow/status/snowdreamtech/unihub-nuxt-layer/ci.yml?branch=main&label=CI%20Pipeline)](https://github.com/snowdreamtech/unihub-nuxt-layer/actions/workflows/ci.yml)
+[![CD Pipeline](https://img.shields.io/github/actions/workflow/status/snowdreamtech/unihub-nuxt-layer/cd.yml?branch=main&label=CD%20Pipeline)](https://github.com/snowdreamtech/unihub-nuxt-layer/actions/workflows/cd.yml)
+[![Multi-OS Verified](https://img.shields.io/badge/Verified-Linux%20%7C%20macOS%20%7C%20Windows-blue)](https://github.com/snowdreamtech/unihub-nuxt-layer/actions/workflows/ci.yml)
 [![UniRTM Quality Guard](https://img.shields.io/badge/Quality%20Guard-UniRTM%20Native-blue)](https://github.com/snowdreamtech/UniRTM)
-[![SBOM Available](https://img.shields.io/badge/SBOM-Available-success)](https://github.com/snowdreamtech/template/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/MIT)
-[![Release](https://img.shields.io/github/v/release/snowdreamtech/template?logo=github&sort=semver)](https://github.com/snowdreamtech/template/releases/latest)
-[![Dependabot Enabled](https://img.shields.io/badge/Dependabot-Enabled-brightgreen?logo=dependabot)](https://github.com/snowdreamtech/template/blob/main/.github/dependabot.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/snowdreamtech/template?style=social)](https://github.com/snowdreamtech/template)
-[![GitHub Issues](https://img.shields.io/github/issues/snowdreamtech/template)](https://github.com/snowdreamtech/template/issues)
-[![Code Size](https://img.shields.io/github/languages/code-size/snowdreamtech/template)](https://github.com/snowdreamtech/template)
 
 [English](README.md) | [简体中文](README_zh-CN.md)
 
-An enterprise-grade, foundational template designed for multi-AI IDE collaboration, powered by [UniRTM](https://github.com/snowdreamtech/UniRTM). This repository employs a **Zero-Footprint Architecture** for AI agents, providing standard Model Context Protocol (MCP) services, deterministic toolchains, and multi-level quality guardrails across Linux, macOS, and Windows.
+`@snowdreamtech/unihub-nuxt-layer` is the foundational Nuxt 3 Layer for the [UniHub](https://github.com/snowdreamtech/UniHub) ecosystem. It provides unified design tokens, host desktop bridges, responsive application containers, and dark mode synchronization for all UniHub applications.
 
 ---
 
 ## 🌟 Key Features
 
-- **Zero-Footprint AI Integration**: Connects any AI IDE or agent (Cursor, Windsurf, Claude Code, GitHub Copilot, Roo Code, Trae, Zed) via standard Model Context Protocol (`unirtm mcp`) without polluting the repository with 50+ proprietary dot-directories (`.cursor/`, `.cline/`, etc.).
-- **UniRTM Deterministic Toolchain**: Pins and cryptographically verifies all compiler runtimes (Node.js) and development tools across platforms via `unirtm.lock`.
-- **Native Quality Guardrails**: Built-in Conventional Commits validation (`builtin:commit-msg`), code formatting, and linting rules enforced locally and remotely with zero external overhead.
-- **Enterprise-Grade Security Pipeline**: Deep secret scanning via Gitleaks, GitHub Actions security scanning with Zizmor, and multi-layer dependency vulnerability scanning via OSV-Scanner and Trivy.
-- **Reproducible DevContainers**: Standardized `.devcontainer` configuration ensuring 100% development parity between cloud IDEs and local workstations.
-- **Bilingual Documentation Site**: Modern VitePress documentation automatically built and deployed to GitHub Pages.
+- **Nuxt 3 Layer Architecture**: Eliminates boilerplate code and copies. Applications inherit standard configurations, styling, and host interfaces with a single `extends` declaration.
+- **Unified Design Tokens**: Out-of-the-box CSS design variables (`assets/css/unihub.css`) matching UniHub host aesthetics, complete with slim desktop scrollbars and canvas palettes.
+- **UniHub Host Desktop Bridge (`useUniHub()`)**:
+  - **Window Controls**: Window title management, minimize, maximize, and close window triggers.
+  - **Desktop Notifications**: Seamless toast routing to the UniHub parent desktop environment with local fallback.
+  - **Storage Synchronization**: Namespaced (`unihub:<key>`) local storage and host IPC synchronization.
+  - **Dark Mode Auto-Sync**: Bidirectional color scheme synchronization between the UniHub desktop host and guest applications.
+- **Application Shell Container (`<UniHubAppShell>`)**: Universal container supporting header/footer slots, dark mode transitions, and Nuxt UI notification integration.
+- **Zero-Node.js Distribution Default**: Configured with `ssr: false` client SPA and static generation support for lightweight deployment across UniHub microkernels.
+- **Interactive Playground**: Built-in `playground/` sandbox environment for local testing and component verification.
 
 ---
 
@@ -36,130 +31,110 @@ An enterprise-grade, foundational template designed for multi-AI IDE collaborati
 
 ```mermaid
 graph TD
-    subgraph "AI IDEs & Agents"
-        IDE["Cursor / Windsurf / Claude Code / Copilot / Trae / Zed"]
+    subgraph "UniHub Host Desktop"
+        Host["UniHub Window Manager / Host Page"]
     end
 
-    subgraph "UniRTM Platform"
-        MCP["UniRTM MCP Server<br/>(unirtm mcp)"]
-        CLI["UniRTM Task Runner<br/>(unirtm run ...)"]
-        Guard["Quality Guard<br/>(builtin:commit-msg, formatters, linters)"]
-        Lock["Deterministic Toolchain<br/>(.unirtm.toml / unirtm.lock)"]
+    subgraph "UniHub Nuxt Layer (@snowdreamtech/unihub-nuxt-layer)"
+        Tokens["Design Tokens (unihub.css)"]
+        Bridge["useUniHub() Bridge Composable"]
+        Shell["<UniHubAppShell> Container"]
+        Config["Layer nuxt.config.ts (SSR: false, Nuxt UI)"]
     end
 
-    subgraph "CI / CD Pipeline"
-        GH["GitHub Actions<br/>(Ubuntu / macOS / Windows)"]
-        Sec["Security Audit<br/>(Zizmor, Gitleaks, Trivy, OSV)"]
-        Pages["Docs Deployment<br/>(GitHub Pages)"]
+    subgraph "Downstream Ecosystem Applications"
+        App1["UniShop / UniDrive / UniBlog (extends layer)"]
+        Playground["Built-in Playground (playground/app.vue)"]
     end
 
-    IDE <-->|Model Context Protocol via stdio| MCP
-    MCP -->|Dynamic Rules & Workflows| Lock
-    CLI --> Guard
-    CLI --> Lock
-    GH --> Guard
-    GH --> Sec
-    GH --> Pages
+    App1 -->|extends| Config
+    Playground -->|extends| Config
+    App1 -->|uses| Shell
+    App1 -->|uses| Bridge
+    Playground -->|uses| Shell
+    Playground -->|uses| Bridge
+    Bridge <-->|postMessage (unihub:*)| Host
 ```
-
-### Core Architecture Pillars
-
-1. **Zero Repository Pollution**: AI agent instructions, rules, and workflows are provided dynamically over stdio MCP (`unirtm://config`, `unirtm://conventions`) rather than static configuration files committed to the repository root.
-2. **Single Source of Truth (SSoT)**: All project dependencies, task workflows, and quality policies are centrally declared in [.unirtm.toml](.unirtm.toml) and pinned in [unirtm.lock](unirtm.lock).
-3. **Triple Guarantee Quality Gate**: Clean code quality is enforced at three checkpoints: IDE real-time formatting, local Git pre-commit hooks, and multi-OS GitHub Actions CI matrix.
 
 ---
 
-## 📖 Quick Start
+## 📦 Installation & Usage
 
-### Prerequisites
+### 1. Extend in Your Nuxt 3 Application
 
-- **[UniRTM](https://github.com/snowdreamtech/UniRTM)**: Global universal runtime and task manager.
-- **Git**: Configured with user email and signing key (recommended).
+In your application's `nuxt.config.ts`:
 
-### Bootstrap Workflow
+```ts
+export default defineNuxtConfig({
+  extends: [
+    '@snowdreamtech/unihub-nuxt-layer'
+  ]
+})
+```
+
+Or for local monorepos / sibling directories:
+
+```ts
+export default defineNuxtConfig({
+  extends: [
+    '../unihub-nuxt-layer'
+  ]
+})
+```
+
+### 2. Wrap Pages with `<UniHubAppShell>`
+
+```vue
+<template>
+  <UniHubAppShell>
+    <div class="space-y-4">
+      <h1 class="text-xl font-bold">My UniHub App</h1>
+      <UButton @click="sendNotification">Notify Desktop</UButton>
+    </div>
+  </UniHubAppShell>
+</template>
+
+<script setup lang="ts">
+const { notify, window: win } = useUniHub()
+
+function sendNotification() {
+  notify.show({
+    title: 'Hello',
+    message: 'Operation succeeded in UniHub!',
+    type: 'success'
+  })
+}
+</script>
+```
+
+---
+
+## 🛠️ Development & Playground
+
+This repository contains a fully configured playground to run and test layer features locally:
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/snowdreamtech/template.git
-cd template
+# 1. Install dependencies
+npm install
 
-# 2. Trust the repository configuration
-unirtm trust
+# 2. Launch interactive playground development server
+npm run dev
 
-# 3. Setup toolchains and install local hooks
-unirtm run setup
+# 3. Build or statically generate playground
+npm run generate
+```
 
-# 4. Verify environment and execute full workspace quality check
+### Quality Guard & UniRTM Tasks
+
+All formatting, linting, and quality checks are enforced via [UniRTM](https://github.com/snowdreamtech/UniRTM):
+
+```bash
+# Format codebase
+unirtm run fix
+
+# Run comprehensive quality checks
 unirtm run verify
 ```
-
----
-
-## 🛠️ Task Reference
-
-All workflows are standardized through UniRTM tasks defined in [.unirtm.toml](.unirtm.toml):
-
-| Command | Purpose | Description |
-| :--- | :--- | :--- |
-| `unirtm run setup` | Toolchain Bootstrap | Installs pinned compilers, tools, and hooks |
-| `unirtm run verify` | Full Quality Check | Runs all formatters, linters, and security scanners |
-| `unirtm run audit` | Security Audit | Runs Gitleaks, Zizmor, Trivy, and OSV-Scanner |
-| `unirtm run fix` | Auto-Fix Issues | Automatically corrects formatting and fixable lint errors |
-| `unirtm run docs:dev` | Local Docs Server | Starts VitePress documentation server with hot reload |
-| `unirtm run docs:build` | Build Docs | Builds production-ready static documentation |
-| `unirtm mcp` | AI Agent Server | Starts standard Model Context Protocol server |
-
----
-
-## 📂 Project Structure
-
-```text
-project-root/
-├── .devcontainer/        # 🐳 Standardized reproducible DevContainer environment
-├── .github/              # 🐙 GitHub integration and automation
-│   └── workflows/        # 🚀 Multi-OS verified CI/CD workflows (CI, CD, Pages, CodeQL)
-├── .vscode/              # 💻 Recommended editor configurations and task definitions
-├── docs/                 # 📖 VitePress comprehensive bilingual documentation site
-│   ├── guide/            # Architectural principles, CI, and pre-commit guides
-│   ├── reference/        # Configuration, toolchain, and API specifications
-│   ├── security/         # Supply chain security analysis and mitigation
-│   └── workflows/        # SpecKit workflow documentation
-├── schemas/              # 📐 JSON schemas for UniRTM toolchain and manifests
-├── .editorconfig         # 📝 Cross-editor formatting specifications
-├── .unirtm.toml          # 🔧 Repository toolchain, guard rules, and task definitions
-├── unirtm.lock           # 🔒 Cryptographically pinned tool versions and cross-platform hashes
-├── CHANGELOG.md          # 📜 Release history (automated via Release-Please)
-├── CONTRIBUTING.md       # 🤝 Contributor guidelines and standards
-├── LICENSE               # ⚖️ MIT License
-└── VERSION               # 🏷️ Semantic project version
-```
-
----
-
-## 🔒 Security Model
-
-- **Secret Detection**: Hardcoded credential protection enforced via Gitleaks on staged files and historical commits.
-- **Actions Hardening**: Workflow permissions and syntax audited via Zizmor and Actionlint.
-- **Dependency Auditing**: Automated dependency vulnerability scanning with OSV-Scanner and Trivy.
-- **Reproducible Builds**: All downloaded tools and artifacts are verified against cryptographic SHA-256 checksums in `unirtm.lock`.
-
----
-
-## ❓ Troubleshooting
-
-- **Configuration not trusted warning**:
-  - *Diagnosis*: `Tasks in .unirtm.toml are ignored because the configuration file is not trusted`.
-  - *Solution*: Run `unirtm trust` in the workspace root.
-- **Windows PowerShell Execution Policy**:
-  - *Diagnosis*: `unirtm run ...` blocked by script execution policies on Windows.
-  - *Solution*: Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in your terminal.
-- **Gitleaks false positives**:
-  - *Diagnosis*: Gitleaks flags non-sensitive test tokens or mocks.
-  - *Solution*: Add the specific commit hash or rule fingerprint to [.gitleaksignore](.gitleaksignore).
-- **Missing platforms during lock generation**:
-  - *Diagnosis*: `unirtm lock` reports missing target platform assets.
-  - *Solution*: Run `unirtm lock --allow-incomplete` to maintain pinned binaries for supported platforms.
 
 ---
 
@@ -168,7 +143,3 @@ project-root/
 This project is licensed under the **MIT License**.
 Copyright (c) 2026-present [SnowdreamTech Inc.](https://github.com/snowdreamtech)
 See the [LICENSE](./LICENSE) file for details.
-
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/image?repos=snowdreamtech/template&type=date&legend=top-left)](https://www.star-history.com/?repos=snowdreamtech%2Ftemplate&type=date&legend=top-left)
