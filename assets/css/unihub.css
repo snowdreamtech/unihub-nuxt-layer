@@ -1,18 +1,60 @@
 /* Semantic Design Tokens for UniHub Ecosystem */
-:root {
+:root,
+[data-theme="light"] {
   --unihub-bg-canvas: #f8fafc;
   --unihub-bg-surface: #ffffff;
   --unihub-text-main: #0f172a;
   --unihub-text-muted: #64748b;
   --unihub-border: #e2e8f0;
+
+  /* VS Code & Studio Editor Design Tokens (Light) */
+  --vscode-editor-background: #ffffff;
+  --vscode-editor-foreground: #1e1e1e;
+  --vscode-sideBar-background: #f3f3f3;
+  --vscode-sideBar-foreground: #333333;
+  --vscode-sideBar-border: #e5e5e5;
+  --vscode-tab-activeBackground: #ffffff;
+  --vscode-tab-inactiveBackground: #ececec;
+  --vscode-tab-activeForeground: #333333;
+  --vscode-tab-inactiveForeground: #717171;
+  --vscode-tab-border: #d4d4d4;
+  --vscode-menu-background: #ffffff;
+  --vscode-menu-foreground: #333333;
+  --vscode-menu-selectionBackground: #007acc;
+  --vscode-menu-selectionForeground: #ffffff;
+  --vscode-menu-separatorBackground: #e5e5e5;
+  --vscode-menu-border: #d4d4d4;
+  --vscode-statusBar-background: #007acc;
+  --vscode-statusBar-foreground: #ffffff;
 }
 
-.dark {
+.dark,
+[data-theme="dark"] {
   --unihub-bg-canvas: #0f172a;
   --unihub-bg-surface: #1e293b;
   --unihub-text-main: #f8fafc;
   --unihub-text-muted: #94a3b8;
   --unihub-border: #334155;
+
+  /* VS Code & Studio Editor Design Tokens (Dark) */
+  --vscode-editor-background: #1e1e1e;
+  --vscode-editor-foreground: #d4d4d4;
+  --vscode-sideBar-background: #252526;
+  --vscode-sideBar-foreground: #cccccc;
+  --vscode-sideBar-border: #333333;
+  --vscode-tab-activeBackground: #1e1e1e;
+  --vscode-tab-inactiveBackground: #2d2d2d;
+  --vscode-tab-activeForeground: #ffffff;
+  --vscode-tab-inactiveForeground: #969696;
+  --vscode-tab-border: #252526;
+  --vscode-menu-background: #252526;
+  --vscode-menu-foreground: #cccccc;
+  --vscode-menu-selectionBackground: #094771;
+  --vscode-menu-selectionForeground: #ffffff;
+  --vscode-menu-separatorBackground: #454545;
+  --vscode-menu-border: #454545;
+  --vscode-statusBar-background: #007acc;
+  --vscode-statusBar-foreground: #ffffff;
 }
 
 /* Desktop-grade Slim Scrollbar */

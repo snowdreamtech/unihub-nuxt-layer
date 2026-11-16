@@ -6,7 +6,10 @@ export default defineNuxtConfig({
 
   modules: ["@nuxt/ui"],
 
-  css: [fileURLToPath(new URL("./assets/css/unihub.css", import.meta.url))],
+  css: [
+    fileURLToPath(new URL("./assets/codicons/codicon.css", import.meta.url)),
+    fileURLToPath(new URL("./assets/css/unihub.css", import.meta.url)),
+  ],
 
   // Client-only SPA mode default for zero-Node.js distribution
   ssr: false,
